@@ -1,141 +1,137 @@
-   
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="World News Today - Trusted news from Pakistan and around the world.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="World News Today - Trusted News. Global Voice.">
 <title>World News Today</title>
-
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#071426;color:#f5f7fb;font-family:Arial,sans-serif}
-header{background:#0d2039;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #243b59}
-.logo{font-size:25px;font-weight:bold;color:#fff}
-.logo span{color:#38a6ff}
-button{border:0;border-radius:7px;padding:11px 16px;background:#1685e5;color:white;font-weight:bold;cursor:pointer}
-button:hover{opacity:.88}
-button.secondary{background:#263c58}
-button.danger{background:#c0392b}
+body{margin:0;background:#071426;color:#fff;font-family:Arial,sans-serif}
+header{padding:18px 5%;background:#10243d;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:23px;font-weight:bold}.logo span{color:#38a6ff}
+button{background:#1685e5;color:white;border:0;border-radius:7px;padding:11px 16px;cursor:pointer;font-weight:bold;margin:4px}
+.secondary{background:#304761}.danger{background:#c0392b}
 .hero{padding:45px 5%;background:linear-gradient(120deg,#102e50,#075b91)}
-.hero h1{font-size:36px;margin:0 0 12px}
-.hero p{color:#d2e5f7}
-nav{padding:14px 5%;display:flex;gap:10px;flex-wrap:wrap;background:#0b1b30}
-nav a{color:#dcecff;text-decoration:none;padding:8px 12px;border-radius:6px}
-nav a:hover{background:#1a3657}
-.container{padding:28px 5%;max-width:1200px;margin:auto}
-.section-title{font-size:24px;margin-bottom:18px}
-.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.news-card{background:#10243d;border:1px solid #263e5b;border-radius:12px;overflow:hidden}
-.news-card .content{padding:18px}
-.news-card h3{margin:8px 0 12px}
-.news-card p{color:#c5d2e0;line-height:1.6;white-space:pre-wrap}
-.category{color:#52b5ff;font-size:13px;font-weight:bold}
-.date{font-size:12px;color:#9db0c5}
-.empty{color:#b8c8d9;padding:20px;background:#10243d;border-radius:9px}
-footer{text-align:center;padding:25px;background:#0d2039;color:#aabbd0;margin-top:35px}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;overflow:auto;padding:20px}
-.modal-box{max-width:750px;margin:35px auto;background:#10243d;padding:24px;border-radius:12px;border:1px solid #38516e}
-input,textarea,select{width:100%;padding:12px;margin:7px 0 15px;border-radius:7px;border:1px solid #52677e;background:#071426;color:white;font:inherit}
-textarea{min-height:130px;resize:vertical}
-label{font-size:14px;color:#d7e5f3}
-.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.admin-item{padding:14px;background:#0a1a2d;border-radius:8px;margin:12px 0}
-#status{color:#8fd1ff;min-height:22px}
-.small{font-size:13px;color:#aebfd1}
-@media(max-width:600px){.hero h1{font-size:28px}.logo{font-size:21px}}
+.hero h1{font-size:34px;margin:0 0 10px}
+nav{background:#0d2039;padding:14px 5%;display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none}
+.container{max-width:1150px;margin:auto;padding:28px 5%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:#10243d;border:1px solid #304761;border-radius:10px;overflow:hidden}
+.card img{width:100%;height:180px;object-fit:cover}
+.card-content{padding:16px}
+.card p{color:#c8d5e3;line-height:1.6;white-space:pre-wrap}
+.category{color:#52b5ff;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:5;overflow:auto;padding:15px}
+.panel{max-width:700px;margin:30px auto;background:#10243d;padding:22px;border-radius:12px}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 15px;background:#071426;color:white;border:1px solid #52677e;border-radius:7px}
+textarea{min-height:120px}
+label{font-size:14px;color:#dce8f4}
+.small{font-size:13px;color:#afc3d8}
+.status{color:#8fd1ff;min-height:24px;overflow-wrap:anywhere}
+.item{background:#071a30;padding:13px;border-radius:8px;margin:12px 0}
+footer{text-align:center;background:#10243d;padding:25px;color:#b7c8da}
+@media(max-width:600px){.hero h1{font-size:27px}}
 </style>
 </head>
-
 <body>
+
 <header>
   <div class="logo">WORLD <span>NEWS</span> TODAY</div>
-  <button id="adminButton">Admin Login</button>
+  <button id="accountButton">Sign Up / Login</button>
 </header>
 
 <section class="hero">
   <h1>Trusted News. Global Voice.</h1>
-  <p>Latest news and updates from Pakistan and around the world.</p>
+  <p>Latest news from Pakistan and around the world.</p>
 </section>
 
 <nav>
   <a href="#home">Home</a>
   <a href="#latest">Latest News</a>
-  <a href="#pakistan">Pakistan</a>
-  <a href="#world">World</a>
-  <a href="#business">Business</a>
-  <a href="#technology">Technology</a>
-  <a href="#sports">Sports</a>
+  <a href="#latest">Pakistan</a>
+  <a href="#latest">World</a>
+  <a href="#latest">Business</a>
+  <a href="#latest">Technology</a>
+  <a href="#latest">Sports</a>
 </nav>
 
 <main class="container" id="home">
-  <h2 class="section-title" id="latest">Latest News</h2>
-  <div id="newsList" class="news-grid">
-    <p class="empty">Loading news...</p>
+  <h2 id="latest">Latest News</h2>
+  <div class="grid" id="newsList">
+    <p>Loading news...</p>
   </div>
 </main>
 
 <footer>
-  <p>© 2026 World News Today. All rights reserved.</p>
-  <p>Trusted News. Global Voice.</p>
+  © 2026 World News Today. All rights reserved.
 </footer>
 
-<!-- ADMIN LOGIN AND DASHBOARD -->
-<div class="modal" id="adminModal">
-  <div class="modal-box">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <h2 id="modalTitle">Admin Login</h2>
-      <button class="secondary" id="closeModal">Close</button>
-    </div>
-
-    <div id="loginArea">
-      <p class="small">Sign in with your registered administrator account.</p>
-      <label>Email address</label>
-      <input type="email" id="email" placeholder="Your admin email">
-      <label>Password</label>
-      <input type="password" id="password" placeholder="Your password">
-      <button id="loginButton">Login</button>
-      <button id="googleButton" class="secondary">Sign in with Google</button>
-    </div>
-
-    <div id="dashboard" style="display:none">
-      <p id="adminWelcome" class="small"></p>
-      <h3>Publish News</h3>
-
-      <label>News headline</label>
-      <input id="newsTitle" placeholder="Enter news headline">
-
-      <label>Category</label>
-      <select id="newsCategory">
-        <option>Pakistan</option>
-        <option>World</option>
-        <option>Business</option>
-        <option>Technology</option>
-        <option>Sports</option>
-        <option>Entertainment</option>
-        <option>Health</option>
-      </select>
-
-      <label>News image URL (optional)</label>
-      <input id="newsImage" placeholder="https://example.com/image.jpg">
-
-      <label>News details</label>
-      <textarea id="newsBody" placeholder="Write the full news here..."></textarea>
-
-      <button id="publishButton">Publish News</button>
-      <button id="cancelEdit" class="secondary" style="display:none">Cancel Edit</button>
-
-      <hr style="border-color:#38516e;margin:25px 0">
-      <h3>Manage Published News</h3>
-      <div id="adminNewsList"></div>
-      <div class="admin-actions">
-        <button class="secondary" id="refreshButton">Refresh News</button>
-        <button class="danger" id="logoutButton">Logout</button>
-      </div>
-    </div>
-
-    <p id="status"></p>
+<div class="modal" id="accountModal">
+<div class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h2 id="panelTitle">Create Account</h2>
+    <button class="secondary" id="closeButton">Close</button>
   </div>
+
+  <div id="authArea">
+    <button id="signupTab">Sign Up</button>
+    <button class="secondary" id="loginTab">Login</button>
+
+    <p class="small" id="authDescription">Create your account with your email and password.</p>
+
+    <label>Gmail / Email Address</label>
+    <input type="email" id="email" placeholder="Enter your email">
+
+    <label>Password</label>
+    <input type="password" id="password" placeholder="At least 6 characters">
+
+    <button id="submitAuth">Create Account</button>
+  </div>
+
+  <div id="adminArea" style="display:none">
+    <h3>Admin Dashboard</h3>
+    <p class="small" id="welcome"></p>
+
+    <h3>Publish News</h3>
+    <label>Headline</label>
+    <input id="newsTitle" placeholder="News headline">
+
+    <label>Category</label>
+    <select id="newsCategory">
+      <option>Pakistan</option>
+      <option>World</option>
+      <option>Business</option>
+      <option>Technology</option>
+      <option>Sports</option>
+      <option>Entertainment</option>
+      <option>Health</option>
+    </select>
+
+    <label>Image URL (optional)</label>
+    <input id="newsImage" placeholder="https://example.com/image.jpg">
+
+    <label>News Details</label>
+    <textarea id="newsBody" placeholder="Write news details..."></textarea>
+
+    <button id="publishButton">Publish News</button>
+    <button id="cancelEdit" class="secondary" style="display:none">Cancel Edit</button>
+
+    <hr>
+    <h3>Manage News</h3>
+    <div id="adminNews"></div>
+    <button class="secondary" id="refreshButton">Refresh</button>
+  </div>
+
+  <div id="readerArea" style="display:none">
+    <p>You are signed in as a reader. Admin access is restricted.</p>
+  </div>
+
+  <button class="danger" id="logoutButton" style="display:none">Logout</button>
+  <p class="status" id="status"></p>
+</div>
 </div>
 
 <script type="module">
@@ -144,9 +140,8 @@ from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
   getAuth,
+  createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  GoogleAuthProvider,
-  signInWithPopup,
   onAuthStateChanged,
   signOut
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
@@ -164,9 +159,9 @@ import {
   where
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-// YOUR FIREBASE PROJECT CONFIGURATION
+// FIREBASE CONFIGURATION
 const firebaseConfig = {
-  apiKey: "AIzaSyCjCmhGSU_a2UDVrLEV3nL3L3jrf_Q3xRY",
+  apiKey: "AIzaSyCjCmhGSU_a2UDVrLEV3n3L3jrf_Q3xRY",
   authDomain: "world-news-today-128f6.firebaseapp.com",
   projectId: "world-news-today-128f6",
   storageBucket: "world-news-today-128f6.firebasestorage.app",
@@ -175,186 +170,184 @@ const firebaseConfig = {
   measurementId: "G-X4SZZVB5GG"
 };
 
-// ADMIN UID - MATCHES THE UID IN YOUR FIRESTORE RULES
+// ONLY THIS UID HAS ADMIN ACCESS
 const ADMIN_UID = "m0VjFAJIr7RhG6mHYOpjg5QdoB82";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-const googleProvider = new GoogleAuthProvider();
 
 let currentUser = null;
+let authMode = "signup";
 let editingId = null;
 
 const $ = id => document.getElementById(id);
 
-function setStatus(message) {
+function status(message) {
   $("status").textContent = message;
 }
 
-function escapeHTML(value = "") {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
+function safe(value = "") {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[c]);
 }
 
 function openModal() {
-  $("adminModal").style.display = "block";
+  $("accountModal").style.display = "block";
 }
 
-function closeModal() {
-  $("adminModal").style.display = "none";
+function showAuth(mode = "signup") {
+  authMode = mode;
+  $("authArea").style.display = "block";
+  $("adminArea").style.display = "none";
+  $("readerArea").style.display = "none";
+  $("logoutButton").style.display = "none";
+
+  $("panelTitle").textContent =
+    mode === "signup" ? "Create Account" : "Login";
+
+  $("authDescription").textContent =
+    mode === "signup"
+      ? "Create an account with your email and password."
+      : "Login using your registered email and password.";
+
+  $("submitAuth").textContent =
+    mode === "signup" ? "Create Account" : "Login";
 }
 
-$("adminButton").addEventListener("click", () => {
-  openModal();
-  if (currentUser && currentUser.uid === ADMIN_UID) {
-    showDashboard();
-  }
-});
+function showUser(user) {
+  currentUser = user;
+  $("authArea").style.display = "none";
+  $("logoutButton").style.display = "inline-block";
 
-$("closeModal").addEventListener("click", closeModal);
-
-function showDashboard() {
-  $("loginArea").style.display = "none";
-  $("dashboard").style.display = "block";
-  $("modalTitle").textContent = "Admin Dashboard";
-  $("adminWelcome").textContent = "Logged in as: " + currentUser.email;
-  $("adminButton").textContent = "Admin Dashboard";
-  loadAdminNews();
-}
-
-function showLogin() {
-  $("loginArea").style.display = "block";
-  $("dashboard").style.display = "none";
-  $("modalTitle").textContent = "Admin Login";
-  $("adminButton").textContent = "Admin Login";
-}
-
-async function checkAdmin(user) {
-  if (user && user.uid === ADMIN_UID) {
-    currentUser = user;
-    showDashboard();
+  if (user.uid === ADMIN_UID) {
+    $("panelTitle").textContent = "Admin Dashboard";
+    $("adminArea").style.display = "block";
+    $("readerArea").style.display = "none";
+    $("welcome").textContent = "Admin: " + user.email;
+    $("accountButton").textContent = "Admin Dashboard";
+    loadAdminNews();
   } else {
-    currentUser = user;
-    showLogin();
-    if (user) {
-      setStatus("This account does not have administrator access.");
-    }
+    $("panelTitle").textContent = "Your Account";
+    $("adminArea").style.display = "none";
+    $("readerArea").style.display = "block";
+    $("accountButton").textContent = "My Account";
+    status("You are signed in. Admin features are restricted.");
   }
 }
 
-onAuthStateChanged(auth, async user => {
-  await checkAdmin(user);
-  loadPublicNews();
+$("accountButton").addEventListener("click", () => {
+  openModal();
+  if (currentUser) {
+    showUser(currentUser);
+  } else {
+    showAuth("signup");
+  }
 });
 
-// EMAIL AND PASSWORD LOGIN
-$("loginButton").addEventListener("click", async () => {
+$("closeButton").addEventListener("click", () => {
+  $("accountModal").style.display = "none";
+});
+
+$("signupTab").addEventListener("click", () => showAuth("signup"));
+$("loginTab").addEventListener("click", () => showAuth("login"));
+
+// SIGN UP AND LOGIN
+$("submitAuth").addEventListener("click", async () => {
   const email = $("email").value.trim();
   const password = $("password").value;
 
   if (!email || !password) {
-    setStatus("Please enter your email and password.");
+    status("Please enter your email and password.");
+    return;
+  }
+
+  if (password.length < 6) {
+    status("Password must contain at least 6 characters.");
     return;
   }
 
   try {
-    setStatus("Signing in...");
-    const result = await signInWithEmailAndPassword(auth, email, password);
+    status(authMode === "signup" ? "Creating account..." : "Logging in...");
 
-    if (result.user.uid !== ADMIN_UID) {
-      await signOut(auth);
-      setStatus("This account is not the registered admin account.");
-      return;
+    if (authMode === "signup") {
+      await createUserWithEmailAndPassword(auth, email, password);
+      status("Account created successfully!");
+    } else {
+      await signInWithEmailAndPassword(auth, email, password);
+      status("Login successful!");
     }
-
-    setStatus("Login successful.");
   } catch (error) {
-    setStatus("Login error: " + error.message);
+    status("Error: " + error.message);
   }
 });
 
-// GOOGLE LOGIN
-$("googleButton").addEventListener("click", async () => {
-  try {
-    setStatus("Opening Google sign-in...");
-    const result = await signInWithPopup(auth, googleProvider);
+// AUTHENTICATION STATE
+onAuthStateChanged(auth, user => {
+  currentUser = user;
 
-    if (result.user.uid !== ADMIN_UID) {
-      await signOut(auth);
-      setStatus("This Google account is not linked to the admin UID.");
-      return;
-    }
-
-    setStatus("Login successful.");
-  } catch (error) {
-    setStatus("Google login error: " + error.message);
+  if (user) {
+    showUser(user);
+  } else {
+    $("accountButton").textContent = "Sign Up / Login";
+    showAuth("signup");
   }
+
+  loadPublicNews();
 });
 
-// LOAD PUBLIC NEWS - ONLY PUBLISHED ARTICLES
+// PUBLIC NEWS: ONLY PUBLISHED ARTICLES
 async function loadPublicNews() {
   const list = $("newsList");
-  list.innerHTML = '<p class="empty">Loading news...</p>';
+  list.innerHTML = "<p>Loading news...</p>";
 
   try {
-    const newsQuery = query(
+    const q = query(
       collection(db, "articles"),
       where("status", "==", "published")
     );
 
-    const snapshot = await getDocs(newsQuery);
+    const snapshot = await getDocs(q);
 
     if (snapshot.empty) {
-      list.innerHTML = '<p class="empty">No news published yet. Please check back soon.</p>';
+      list.innerHTML = "<p>No news published yet. Please check back later.</p>";
       return;
     }
 
-    const articles = snapshot.docs.map(item => ({
-      id: item.id,
-      ...item.data()
+    const articles = snapshot.docs.map(d => ({
+      id: d.id,
+      ...d.data()
     }));
 
-    articles.sort((a, b) => {
-      const aTime = a.createdAt?.seconds || 0;
-      const bTime = b.createdAt?.seconds || 0;
-      return bTime - aTime;
-    });
+    articles.sort((a,b) =>
+      (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)
+    );
 
-    list.innerHTML = articles.map(article => `
-      <article class="news-card">
-        ${article.image ? `
-          <img src="${escapeHTML(article.image)}"
-               alt="${escapeHTML(article.title)}"
-               style="width:100%;height:190px;object-fit:cover"
-               onerror="this.style.display='none'">
-        ` : ""}
-        <div class="content">
-          <div class="category">${escapeHTML(article.category || "News")}</div>
-          <h3>${escapeHTML(article.title || "Untitled")}</h3>
-          <p>${escapeHTML(article.body || "")}</p>
-          <div class="date">${article.createdAt?.seconds
-            ? new Date(article.createdAt.seconds * 1000).toLocaleString()
+    list.innerHTML = articles.map(a => `
+      <article class="card">
+        ${a.image ? `<img src="${safe(a.image)}" alt="${safe(a.title)}">` : ""}
+        <div class="card-content">
+          <div class="category">${safe(a.category || "News")}</div>
+          <h3>${safe(a.title || "Untitled")}</h3>
+          <p>${safe(a.body || "")}</p>
+          <div class="small">${a.createdAt?.seconds
+            ? new Date(a.createdAt.seconds * 1000).toLocaleString()
             : ""}</div>
         </div>
       </article>
     `).join("");
 
   } catch (error) {
-    list.innerHTML = '<p class="empty">Could not load news. Please refresh the page.</p>';
-    console.error("Public news error:", error);
+    list.innerHTML = "<p>Could not load news. Please refresh.</p>";
+    console.error(error);
   }
 }
 
-// PUBLISH OR UPDATE NEWS
+// ADMIN: PUBLISH OR UPDATE
 $("publishButton").addEventListener("click", async () => {
   if (!currentUser || currentUser.uid !== ADMIN_UID) {
-    setStatus("Admin login required.");
+    status("Admin login required.");
     return;
   }
 
@@ -364,42 +357,38 @@ $("publishButton").addEventListener("click", async () => {
   const body = $("newsBody").value.trim();
 
   if (!title || !body) {
-    setStatus("Please enter both the headline and news details.");
+    status("Enter a headline and news details.");
     return;
   }
 
   if (image && !/^https?:\/\//i.test(image)) {
-    setStatus("Please enter a valid image URL starting with https:// or http://");
+    status("Image URL must start with http:// or https://");
     return;
   }
 
   const article = {
-    title,
-    category,
-    image,
-    body,
-    status: "published"
+    title, category, image, body, status:"published"
   };
 
   try {
-    setStatus("Saving news...");
+    status("Saving news...");
 
     if (editingId) {
       article.updatedAt = serverTimestamp();
       await updateDoc(doc(db, "articles", editingId), article);
-      setStatus("News updated successfully.");
+      status("News updated successfully.");
     } else {
       article.createdAt = serverTimestamp();
       await addDoc(collection(db, "articles"), article);
-      setStatus("News published successfully.");
+      status("News published successfully.");
     }
 
     clearForm();
-    await loadPublicNews();
     await loadAdminNews();
+    await loadPublicNews();
 
   } catch (error) {
-    setStatus("Could not save news: " + error.message);
+    status("Save error: " + error.message);
   }
 });
 
@@ -415,95 +404,84 @@ function clearForm() {
 
 $("cancelEdit").addEventListener("click", clearForm);
 
-// LOAD ADMIN NEWS
+// ADMIN: LOAD ALL ARTICLES
 async function loadAdminNews() {
   if (!currentUser || currentUser.uid !== ADMIN_UID) return;
 
-  const list = $("adminNewsList");
-  list.innerHTML = '<p class="small">Loading your news...</p>';
+  const list = $("adminNews");
+  list.innerHTML = "<p>Loading...</p>";
 
   try {
     const snapshot = await getDocs(collection(db, "articles"));
 
     if (snapshot.empty) {
-      list.innerHTML = '<p class="small">No articles yet.</p>';
+      list.innerHTML = "<p>No articles yet.</p>";
       return;
     }
 
-    const articles = snapshot.docs.map(item => ({
-      id: item.id,
-      ...item.data()
+    const articles = snapshot.docs.map(d => ({
+      id:d.id, ...d.data()
     }));
 
-    articles.sort((a, b) =>
-      (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)
-    );
-
-    list.innerHTML = articles.map(article => `
-      <div class="admin-item">
-        <strong>${escapeHTML(article.title || "Untitled")}</strong>
-        <p class="small">${escapeHTML(article.category || "News")} · ${escapeHTML(article.status || "unknown")}</p>
-        <div class="admin-actions">
-          <button class="secondary" data-edit="${escapeHTML(article.id)}">Edit</button>
-          <button class="danger" data-delete="${escapeHTML(article.id)}">Delete</button>
-        </div>
+    list.innerHTML = articles.map(a => `
+      <div class="item">
+        <strong>${safe(a.title || "Untitled")}</strong>
+        <p class="small">${safe(a.category || "News")} · ${safe(a.status || "")}</p>
+        <button class="secondary" data-edit="${safe(a.id)}">Edit</button>
+        <button class="danger" data-delete="${safe(a.id)}">Delete</button>
       </div>
     `).join("");
 
-    list.querySelectorAll("[data-edit]").forEach(button => {
-      button.addEventListener("click", () => {
-        const article = articles.find(item => item.id === button.dataset.edit);
-        if (!article) return;
+    list.querySelectorAll("[data-edit]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const a = articles.find(x => x.id === btn.dataset.edit);
+        if (!a) return;
 
-        editingId = article.id;
-        $("newsTitle").value = article.title || "";
-        $("newsCategory").value = article.category || "Pakistan";
-        $("newsImage").value = article.image || "";
-        $("newsBody").value = article.body || "";
+        editingId = a.id;
+        $("newsTitle").value = a.title || "";
+        $("newsCategory").value = a.category || "Pakistan";
+        $("newsImage").value = a.image || "";
+        $("newsBody").value = a.body || "";
         $("publishButton").textContent = "Update News";
         $("cancelEdit").style.display = "inline-block";
-        $("newsTitle").scrollIntoView({ behavior: "smooth" });
-        setStatus("Editing selected news.");
+        $("newsTitle").scrollIntoView({behavior:"smooth"});
+        status("Editing news.");
       });
     });
 
-    list.querySelectorAll("[data-delete]").forEach(button => {
-      button.addEventListener("click", async () => {
-        if (!confirm("Are you sure you want to delete this news?")) return;
+    list.querySelectorAll("[data-delete]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        if (!confirm("Delete this news permanently?")) return;
 
         try {
-          await deleteDoc(doc(db, "articles", button.dataset.delete));
-          setStatus("News deleted.");
+          await deleteDoc(doc(db, "articles", btn.dataset.delete));
+          status("News deleted.");
           await loadAdminNews();
           await loadPublicNews();
         } catch (error) {
-          setStatus("Delete error: " + error.message);
+          status("Delete error: " + error.message);
         }
       });
     });
 
   } catch (error) {
-    list.innerHTML = '<p class="small">Could not load admin news.</p>';
-    setStatus("Dashboard error: " + error.message);
+    list.innerHTML = "<p>Could not load admin news.</p>";
+    status("Dashboard error: " + error.message);
   }
 }
 
-$("refreshButton").addEventListener("click", async () => {
-  await loadAdminNews();
-  await loadPublicNews();
-});
+$("refreshButton").addEventListener("click", loadAdminNews);
 
 $("logoutButton").addEventListener("click", async () => {
   try {
     await signOut(auth);
     clearForm();
-    showLogin();
-    setStatus("You have logged out.");
+    showAuth("signup");
+    status("Logged out successfully.");
   } catch (error) {
-    setStatus("Logout error: " + error.message);
+    status("Logout error: " + error.message);
   }
 });
-
 </script>
 </body>
 </html>
