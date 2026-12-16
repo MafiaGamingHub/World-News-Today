@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="World News Today - Trusted news from Pakistan and around the world.">
 <title>World News Today | Global News</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#071629;color:#fff}
@@ -37,6 +38,7 @@ footer{text-align:center;padding:30px 15px;color:#a9bfd7;background:#0c2038;marg
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -62,6 +64,7 @@ footer{text-align:center;padding:30px 15px;color:#a9bfd7;background:#0c2038;marg
 </nav>
 
 <main class="container" id="home">
+
 <section class="hero">
 <small>TRUSTED NEWS. GLOBAL VOICE.</small>
 <h1 data-t="headline">Your World. Your News.</h1>
@@ -69,6 +72,7 @@ footer{text-align:center;padding:30px 15px;color:#a9bfd7;background:#0c2038;marg
 </section>
 
 <h2 class="section-title" data-t="categories">News Categories</h2>
+
 <div class="categories">
 <a href="#pakistan" data-t="pakistan">Pakistan</a>
 <a href="#world" data-t="world">World</a>
@@ -79,32 +83,38 @@ footer{text-align:center;padding:30px 15px;color:#a9bfd7;background:#0c2038;marg
 </div>
 
 <h2 class="section-title" data-t="latest">Latest News</h2>
+
 <div class="news-grid">
 <article class="news-card" id="pakistan">
 <span class="tag">PAKISTAN</span>
 <h3 data-t="card1">Pakistan News</h3>
 <p data-t="placeholder">Latest verified stories will appear here soon.</p>
 </article>
+
 <article class="news-card" id="world">
 <span class="tag">WORLD</span>
 <h3 data-t="card2">World News</h3>
 <p data-t="placeholder">Latest verified stories will appear here soon.</p>
 </article>
+
 <article class="news-card" id="tech">
 <span class="tag">TECHNOLOGY</span>
 <h3 data-t="card3">Technology & AI</h3>
 <p data-t="placeholder">Latest verified stories will appear here soon.</p>
 </article>
+
 <article class="news-card" id="sports">
 <span class="tag">SPORTS</span>
 <h3 data-t="card4">Sports News</h3>
 <p data-t="placeholder">Latest verified stories will appear here soon.</p>
 </article>
+
 <article class="news-card" id="gaming">
 <span class="tag">GAMING</span>
 <h3 data-t="card5">Gaming News</h3>
 <p data-t="placeholder">Latest verified stories will appear here soon.</p>
 </article>
+
 <article class="news-card" id="entertainment">
 <span class="tag">ENTERTAINMENT</span>
 <h3 data-t="card6">Entertainment</h3>
@@ -119,54 +129,122 @@ footer{text-align:center;padding:30px 15px;color:#a9bfd7;background:#0c2038;marg
 </footer>
 
 <script>
-const translations={
-en:{home:"Home",pakistan:"Pakistan",world:"World",tech:"Technology",sports:"Sports",gaming:"Gaming",entertainment:"Entertainment",headline:"Your World. Your News.",intro:"Stay informed with news from Pakistan and around the world. Read stories in your preferred language.",categories:"News Categories",latest:"Latest News",card1:"Pakistan News",card2:"World News",card3:"Technology & AI",card4:"Sports News",card5:"Gaming News",card6:"Entertainment",placeholder:"Latest verified stories will appear here soon."},
-ur:{home:"صفحہ اول",pakistan:"پاکستان",world:"دنیا",tech:"ٹیکنالوجی",sports:"کھیل",gaming:"گیمنگ",entertainment:"تفریح",headline:"آپ کی دنیا، آپ کی خبریں",intro:"پاکستان اور دنیا بھر کی خبروں سے باخبر رہیں۔",categories:"خبروں کے شعبے",latest:"تازہ ترین خبریں",card1:"پاکستان کی خبریں",card2:"دنیا کی خبریں",card3:"ٹیکنالوجی اور اے آئی",card4:"کھیلوں کی خبریں",card5:"گیمنگ کی خبریں",card6:"تفریح",placeholder:"تصدیق شدہ خبریں جلد یہاں دکھائی جائیں گی۔"},
-hi:{home:"होम",pakistan:"पाकिस्तान",world:"दुनिया",tech:"तकनीक",sports:"खेल",gaming:"गेमिंग",entertainment:"मनोरंजन",headline:"आपकी दुनिया, आपकी खबरें",intro:"पाकिस्तान और दुनिया की खबरों से जुड़े रहें।",categories:"समाचार श्रेणियां",latest:"ताज़ा खबरें",card1:"पाकिस्तान समाचार",card2:"विश्व समाचार",card3:"तकनीक और AI",card4:"खेल समाचार",card5:"गेमिंग समाचार",card6:"मनोरंजन",placeholder:"सत्यापित खबरें जल्द यहां दिखाई देंगी।"},
-ar:{home:"الرئيسية",pakistan:"باكستان",world:"العالم",tech:"التكنولوجيا",sports:"الرياضة",gaming:"الألعاب",entertainment:"الترفيه",headline:"عالمك، أخبارك",intro:"تابع أخبار باكستان والعالم.",categories:"أقسام الأخبار",latest:"آخر الأخبار",card1:"أخبار باكستان",card2:"أخبار العالم",card3:"التكنولوجيا والذكاء الاصطناعي",card4:"أخبار الرياضة",card5:"أخبار الألعاب",card6:"الترفيه",placeholder:"ستظهر الأخبار الموثوقة هنا قريباً."},
-bn:{home:"হোম",pakistan:"পাকিস্তান",world:"বিশ্ব",tech:"প্রযুক্তি",sports:"খেলাধুলা",gaming:"গেমিং",entertainment:"বিনোদন",headline:"আপনার বিশ্ব, আপনার খবর",intro:"পাকিস্তান ও বিশ্বের খবরের সঙ্গে থাকুন।",categories:"সংবাদের বিভাগ",latest:"সর্বশেষ খবর",card1:"পাকিস্তানের খবর",card2:"বিশ্ব সংবাদ",card3:"প্রযুক্তি ও AI",card4:"খেলার খবর",card5:"গেমিং খবর",card6:"বিনোদন",placeholder:"যাচাইকৃত খবর শীঘ্রই এখানে আসবে।"},
-zh:{home:"首页",pakistan:"巴基斯坦",world:"世界",tech:"科技",sports:"体育",gaming:"游戏",entertainment:"娱乐",headline:"你的世界，你的新闻",intro:"了解巴基斯坦和世界各地的新闻。",categories:"新闻分类",latest:"最新新闻",card1:"巴基斯坦新闻",card2:"世界新闻",card3:"科技与人工智能",card4:"体育新闻",card5:"游戏新闻",card6:"娱乐",placeholder:"经过核实的新闻即将发布。"}
+const translations = {
+en:{
+home:"Home",pakistan:"Pakistan",world:"World",tech:"Technology",
+sports:"Sports",gaming:"Gaming",entertainment:"Entertainment",
+headline:"Your World. Your News.",
+intro:"Stay informed with news from Pakistan and around the world. Read stories in your preferred language.",
+categories:"News Categories",latest:"Latest News",
+card1:"Pakistan News",card2:"World News",card3:"Technology & AI",
+card4:"Sports News",card5:"Gaming News",card6:"Entertainment",
+placeholder:"Latest verified stories will appear here soon."
+},
+ur:{
+home:"صفحہ اول",pakistan:"پاکستان",world:"دنیا",tech:"ٹیکنالوجی",
+sports:"کھیل",gaming:"گیمنگ",entertainment:"تفریح",
+headline:"آپ کی دنیا، آپ کی خبریں",
+intro:"پاکستان اور دنیا بھر کی خبروں سے باخبر رہیں۔",
+categories:"خبروں کے شعبے",latest:"تازہ ترین خبریں",
+card1:"پاکستان کی خبریں",card2:"دنیا کی خبریں",
+card3:"ٹیکنالوجی اور اے آئی",card4:"کھیلوں کی خبریں",
+card5:"گیمنگ کی خبریں",card6:"تفریح",
+placeholder:"تصدیق شدہ خبریں جلد یہاں دکھائی جائیں گی۔"
+},
+hi:{
+home:"होम",pakistan:"पाकिस्तान",world:"दुनिया",tech:"तकनीक",
+sports:"खेल",gaming:"गेमिंग",entertainment:"मनोरंजन",
+headline:"आपकी दुनिया, आपकी खबरें",
+intro:"पाकिस्तान और दुनिया की खबरों से जुड़े रहें।",
+categories:"समाचार श्रेणियां",latest:"ताज़ा खबरें",
+card1:"पाकिस्तान समाचार",card2:"विश्व समाचार",
+card3:"तकनीक और AI",card4:"खेल समाचार",
+card5:"गेमिंग समाचार",card6:"मनोरंजन",
+placeholder:"सत्यापित खबरें जल्द यहां दिखाई देंगी।"
+},
+ar:{
+home:"الرئيسية",pakistan:"باكستان",world:"العالم",
+tech:"التكنولوجيا",sports:"الرياضة",gaming:"الألعاب",
+entertainment:"الترفيه",headline:"عالمك، أخبارك",
+intro:"تابع أخبار باكستان والعالم.",categories:"أقسام الأخبار",
+latest:"آخر الأخبار",card1:"أخبار باكستان",
+card2:"أخبار العالم",card3:"التكنولوجيا والذكاء الاصطناعي",
+card4:"أخبار الرياضة",card5:"أخبار الألعاب",
+card6:"الترفيه",placeholder:"ستظهر الأخبار الموثوقة هنا قريباً."
+},
+bn:{
+home:"হোম",pakistan:"পাকিস্তান",world:"বিশ্ব",tech:"প্রযুক্তি",
+sports:"খেলাধুলা",gaming:"গেমিং",entertainment:"বিনোদন",
+headline:"আপনার বিশ্ব, আপনার খবর",
+intro:"পাকিস্তান ও বিশ্বের খবরের সঙ্গে থাকুন।",
+categories:"সংবাদের বিভাগ",latest:"সর্বশেষ খবর",
+card1:"পাকিস্তানের খবর",card2:"বিশ্ব সংবাদ",
+card3:"প্রযুক্তি ও AI",card4:"খেলার খবর",
+card5:"গেমিং খবর",card6:"বিনোদন",
+placeholder:"যাচাইকৃত খবর শীঘ্রই এখানে আসবে।"
+},
+zh:{
+home:"首页",pakistan:"巴基斯坦",world:"世界",tech:"科技",
+sports:"体育",gaming:"游戏",entertainment:"娱乐",
+headline:"你的世界，你的新闻",
+intro:"了解巴基斯坦和世界各地的新闻。",
+categories:"新闻分类",latest:"最新新闻",
+card1:"巴基斯坦新闻",card2:"世界新闻",
+card3:"科技与人工智能",card4:"体育新闻",
+card5:"游戏新闻",card6:"娱乐",
+placeholder:"经过核实的新闻即将发布。"
+}
 };
+
 document.getElementById("language").addEventListener("change",function(){
 const lang=this.value;
 const data=translations[lang];
+
 document.documentElement.lang=lang;
 document.documentElement.dir=(lang==="ur"||lang==="ar")?"rtl":"ltr";
+
 document.querySelectorAll("[data-t]").forEach(el=>{
 const key=el.dataset.t;
 if(data[key])el.textContent=data[key];
 });
 });
 </script>
-</body>
-  </html>
 
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  import {
-    getAuth,
-    GoogleAuthProvider
-  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-  import {
-    getFirestore
-  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyCjCmhGSU_a2UDVrLEV3n3L3jrf_Q3xRY",
-    authDomain: "world-news-today-128f6.firebaseapp.com",
-    projectId: "world-news-today-128f6",
-    storageBucket: "world-news-today-128f6.firebasestorage.app",
-    messagingSenderId: "522421411955",
-    appId: "1:522421411955:web:9844de410bca3619afca06"
-  };
+import {
+getAuth,
+GoogleAuthProvider
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const googleProvider = new GoogleAuthProvider();
-  const db = getFirestore(app);
+import {
+getFirestore
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-  console.log("World News Today Firebase Connected!");
-  window.firebaseServices = { app, auth, googleProvider, db };
+const firebaseConfig = {
+apiKey: "AIzaSyCjCmhGSU_a2UDVrLEV3n3L3jrf_Q3xRY",
+authDomain: "world-news-today-128f6.firebaseapp.com",
+projectId: "world-news-today-128f6",
+storageBucket: "world-news-today-128f6.firebasestorage.app",
+messagingSenderId: "522421411955",
+appId: "1:522421411955:web:9844de410bca3619afca06"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
+const db = getFirestore(app);
+
+window.firebaseServices = {
+app,
+auth,
+googleProvider,
+db
+};
+
+console.log("World News Today Firebase initialized!");
 </script>
 
-  
+</body>
+</html>
