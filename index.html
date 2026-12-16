@@ -140,4 +140,33 @@ if(data[key])el.textContent=data[key];
 </script>
 </body>
   </html>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import {
+    getAuth,
+    GoogleAuthProvider
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+  import {
+    getFirestore
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCjCmhGSU_a2UDVrLEV3n3L3jrf_Q3xRY",
+    authDomain: "world-news-today-128f6.firebaseapp.com",
+    projectId: "world-news-today-128f6",
+    storageBucket: "world-news-today-128f6.firebasestorage.app",
+    messagingSenderId: "522421411955",
+    appId: "1:522421411955:web:9844de410bca3619afca06"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const googleProvider = new GoogleAuthProvider();
+  const db = getFirestore(app);
+
+  console.log("World News Today Firebase Connected!");
+  window.firebaseServices = { app, auth, googleProvider, db };
+</script>
+
   
