@@ -3,16 +3,20 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="World News Today - Trusted News. Global Voice.">
 <title>World News Today</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#071426;color:#fff;font-family:Arial,sans-serif}
 header{padding:18px 5%;background:#10243d;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:23px;font-weight:bold}.logo span{color:#38a6ff}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#38a6ff}
 button{background:#1685e5;color:white;border:0;border-radius:7px;padding:11px 16px;cursor:pointer;font-weight:bold;margin:4px}
-.secondary{background:#304761}.danger{background:#c0392b}
+button:hover{opacity:.85}
+.secondary{background:#304761}
+.danger{background:#c0392b}
 .hero{padding:45px 5%;background:linear-gradient(120deg,#102e50,#075b91)}
 .hero h1{font-size:34px;margin:0 0 10px}
 nav{background:#0d2039;padding:14px 5%;display:flex;gap:15px;flex-wrap:wrap}
@@ -36,6 +40,7 @@ footer{text-align:center;background:#10243d;padding:25px;color:#b7c8da}
 @media(max-width:600px){.hero h1{font-size:27px}}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -70,71 +75,75 @@ footer{text-align:center;background:#10243d;padding:25px;color:#b7c8da}
 </footer>
 
 <div class="modal" id="accountModal">
-<div class="panel">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <h2 id="panelTitle">Create Account</h2>
-    <button class="secondary" id="closeButton">Close</button>
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 id="panelTitle">Create Account</h2>
+      <button class="secondary" id="closeButton">Close</button>
+    </div>
+
+    <div id="authArea">
+      <button id="signupTab">Sign Up</button>
+      <button class="secondary" id="loginTab">Login</button>
+
+      <p class="small" id="authDescription">
+        Create an account with your email and password.
+      </p>
+
+      <label>Gmail / Email Address</label>
+      <input type="email" id="email" placeholder="Enter your email">
+
+      <label>Password</label>
+      <input type="password" id="password" placeholder="At least 6 characters">
+
+      <button id="submitAuth">Create Account</button>
+    </div>
+
+    <div id="adminArea" style="display:none">
+      <h3>Admin Dashboard</h3>
+      <p class="small" id="welcome"></p>
+
+      <h3>Publish News</h3>
+
+      <label>Headline</label>
+      <input id="newsTitle" placeholder="News headline">
+
+      <label>Category</label>
+      <select id="newsCategory">
+        <option>Pakistan</option>
+        <option>World</option>
+        <option>Business</option>
+        <option>Technology</option>
+        <option>Sports</option>
+        <option>Entertainment</option>
+        <option>Health</option>
+      </select>
+
+      <label>Image URL (optional)</label>
+      <input id="newsImage" placeholder="https://example.com/image.jpg">
+
+      <label>News Details</label>
+      <textarea id="newsBody" placeholder="Write news details..."></textarea>
+
+      <button id="publishButton">Publish News</button>
+      <button id="cancelEdit" class="secondary" style="display:none">Cancel Edit</button>
+
+      <hr>
+      <h3>Manage News</h3>
+      <div id="adminNews"></div>
+      <button class="secondary" id="refreshButton">Refresh</button>
+    </div>
+
+    <div id="readerArea" style="display:none">
+      <p>You are signed in as a reader. Admin access is restricted.</p>
+    </div>
+
+    <button class="danger" id="logoutButton" style="display:none">Logout</button>
+    <p class="status" id="status"></p>
   </div>
-
-  <div id="authArea">
-    <button id="signupTab">Sign Up</button>
-    <button class="secondary" id="loginTab">Login</button>
-
-    <p class="small" id="authDescription">Create your account with your email and password.</p>
-
-    <label>Gmail / Email Address</label>
-    <input type="email" id="email" placeholder="Enter your email">
-
-    <label>Password</label>
-    <input type="password" id="password" placeholder="At least 6 characters">
-
-    <button id="submitAuth">Create Account</button>
-  </div>
-
-  <div id="adminArea" style="display:none">
-    <h3>Admin Dashboard</h3>
-    <p class="small" id="welcome"></p>
-
-    <h3>Publish News</h3>
-    <label>Headline</label>
-    <input id="newsTitle" placeholder="News headline">
-
-    <label>Category</label>
-    <select id="newsCategory">
-      <option>Pakistan</option>
-      <option>World</option>
-      <option>Business</option>
-      <option>Technology</option>
-      <option>Sports</option>
-      <option>Entertainment</option>
-      <option>Health</option>
-    </select>
-
-    <label>Image URL (optional)</label>
-    <input id="newsImage" placeholder="https://example.com/image.jpg">
-
-    <label>News Details</label>
-    <textarea id="newsBody" placeholder="Write news details..."></textarea>
-
-    <button id="publishButton">Publish News</button>
-    <button id="cancelEdit" class="secondary" style="display:none">Cancel Edit</button>
-
-    <hr>
-    <h3>Manage News</h3>
-    <div id="adminNews"></div>
-    <button class="secondary" id="refreshButton">Refresh</button>
-  </div>
-
-  <div id="readerArea" style="display:none">
-    <p>You are signed in as a reader. Admin access is restricted.</p>
-  </div>
-
-  <button class="danger" id="logoutButton" style="display:none">Logout</button>
-  <p class="status" id="status"></p>
-</div>
 </div>
 
 <script type="module">
+
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
@@ -159,9 +168,9 @@ import {
   where
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-// FIREBASE CONFIGURATION
+// EXACT FIREBASE CONFIG FROM YOUR FIREBASE CONSOLE
 const firebaseConfig = {
-  apiKey: "AIzaSyCjCmhGSU_a2UDVrLEV3n3L3jrf_Q3xRY",
+  apiKey: "AIzaSyCjCmhGSU_a2UDVrLEVd3n3L3jrf_Q3xRY",
   authDomain: "world-news-today-128f6.firebaseapp.com",
   projectId: "world-news-today-128f6",
   storageBucket: "world-news-today-128f6.firebasestorage.app",
@@ -170,7 +179,7 @@ const firebaseConfig = {
   measurementId: "G-X4SZZVB5GG"
 };
 
-// ONLY THIS UID HAS ADMIN ACCESS
+// ONLY THIS ACCOUNT UID IS ADMIN
 const ADMIN_UID = "m0VjFAJIr7RhG6mHYOpjg5QdoB82";
 
 const app = initializeApp(firebaseConfig);
@@ -189,12 +198,12 @@ function status(message) {
 
 function safe(value = "") {
   return String(value).replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
   })[c]);
-}
-
-function openModal() {
-  $("accountModal").style.display = "block";
 }
 
 function showAuth(mode = "signup") {
@@ -209,7 +218,7 @@ function showAuth(mode = "signup") {
 
   $("authDescription").textContent =
     mode === "signup"
-      ? "Create an account with your email and password."
+      ? "Create your account with email and password."
       : "Login using your registered email and password.";
 
   $("submitAuth").textContent =
@@ -238,7 +247,8 @@ function showUser(user) {
 }
 
 $("accountButton").addEventListener("click", () => {
-  openModal();
+  $("accountModal").style.display = "block";
+
   if (currentUser) {
     showUser(currentUser);
   } else {
@@ -279,7 +289,7 @@ $("submitAuth").addEventListener("click", async () => {
       status("Login successful!");
     }
   } catch (error) {
-    status("Error: " + error.message);
+    status("Authentication error: " + error.message);
   }
 });
 
@@ -303,12 +313,12 @@ async function loadPublicNews() {
   list.innerHTML = "<p>Loading news...</p>";
 
   try {
-    const q = query(
+    const newsQuery = query(
       collection(db, "articles"),
       where("status", "==", "published")
     );
 
-    const snapshot = await getDocs(q);
+    const snapshot = await getDocs(newsQuery);
 
     if (snapshot.empty) {
       list.innerHTML = "<p>No news published yet. Please check back later.</p>";
@@ -326,25 +336,27 @@ async function loadPublicNews() {
 
     list.innerHTML = articles.map(a => `
       <article class="card">
-        ${a.image ? `<img src="${safe(a.image)}" alt="${safe(a.title)}">` : ""}
+        ${a.image ? `<img src="${safe(a.image)}" alt="${safe(a.title)}" onerror="this.style.display='none'">` : ""}
         <div class="card-content">
           <div class="category">${safe(a.category || "News")}</div>
           <h3>${safe(a.title || "Untitled")}</h3>
           <p>${safe(a.body || "")}</p>
-          <div class="small">${a.createdAt?.seconds
-            ? new Date(a.createdAt.seconds * 1000).toLocaleString()
-            : ""}</div>
+          <div class="small">
+            ${a.createdAt?.seconds
+              ? new Date(a.createdAt.seconds * 1000).toLocaleString()
+              : ""}
+          </div>
         </div>
       </article>
     `).join("");
 
   } catch (error) {
     list.innerHTML = "<p>Could not load news. Please refresh.</p>";
-    console.error(error);
+    console.error("Public news error:", error);
   }
 }
 
-// ADMIN: PUBLISH OR UPDATE
+// ADMIN: PUBLISH OR UPDATE NEWS
 $("publishButton").addEventListener("click", async () => {
   if (!currentUser || currentUser.uid !== ADMIN_UID) {
     status("Admin login required.");
@@ -367,7 +379,11 @@ $("publishButton").addEventListener("click", async () => {
   }
 
   const article = {
-    title, category, image, body, status:"published"
+    title,
+    category,
+    image,
+    body,
+    status: "published"
   };
 
   try {
@@ -404,7 +420,7 @@ function clearForm() {
 
 $("cancelEdit").addEventListener("click", clearForm);
 
-// ADMIN: LOAD ALL ARTICLES
+// ADMIN: LOAD ALL NEWS
 async function loadAdminNews() {
   if (!currentUser || currentUser.uid !== ADMIN_UID) return;
 
@@ -420,8 +436,13 @@ async function loadAdminNews() {
     }
 
     const articles = snapshot.docs.map(d => ({
-      id:d.id, ...d.data()
+      id: d.id,
+      ...d.data()
     }));
+
+    articles.sort((a,b) =>
+      (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)
+    );
 
     list.innerHTML = articles.map(a => `
       <div class="item">
@@ -472,6 +493,7 @@ async function loadAdminNews() {
 
 $("refreshButton").addEventListener("click", loadAdminNews);
 
+// LOGOUT
 $("logoutButton").addEventListener("click", async () => {
   try {
     await signOut(auth);
@@ -482,6 +504,7 @@ $("logoutButton").addEventListener("click", async () => {
     status("Logout error: " + error.message);
   }
 });
+
 </script>
 </body>
 </html>
